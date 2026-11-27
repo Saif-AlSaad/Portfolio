@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
-import { Menu, X, ArrowUpRight, Sparkles } from "lucide-react";
+import { Menu, X, ArrowUpRight, Sparkles, FileText } from "lucide-react";
 import { navLinks, profile } from "../data/portfolio";
 import { scrollTo, getLenis } from "../lib/lenis";
 import { EASE } from "./typography";
 
-export default function Navbar({ started }: { started: boolean }) {
+export default function Navbar({ started, onOpenResume }: { started: boolean; onOpenResume: () => void }) {
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("");
@@ -129,6 +129,16 @@ export default function Navbar({ started }: { started: boolean }) {
             })}
           </div>
 
+          {/* Desktop Résumé button */}
+          <button
+            type="button"
+            onClick={onOpenResume}
+            className="hidden items-center gap-1.5 rounded-full border border-line bg-white/80 px-3.5 py-1.5 text-[12px] font-semibold text-ink transition-all duration-200 hover:border-royal/40 hover:text-royal md:flex cursor-pointer"
+          >
+            <FileText size={13} className="text-royal" />
+            <span>Résumé</span>
+          </button>
+
           {/* CTA: Let's talk */}
           <a
             href={`mailto:${profile.email}`}
@@ -199,14 +209,27 @@ export default function Navbar({ started }: { started: boolean }) {
               })}
             </div>
 
-            <a
-              href={`mailto:${profile.email}`}
-              className="mt-4 flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-royal via-indigo-600 to-royal px-5 py-3.5 font-display text-sm font-bold text-white shadow-lg shadow-royal/25 transition-transform active:scale-[0.98]"
-            >
-              <Sparkles size={15} />
-              <span>Let's talk</span>
-              <ArrowUpRight size={15} />
-            </a>
+            <div className="mt-4 grid grid-cols-2 gap-2.5">
+              <button
+                type="button"
+                onClick={() => {
+                  setOpen(false);
+                  setTimeout(() => onOpenResume(), 300);
+                }}
+                className="flex w-full items-center justify-center gap-2 rounded-2xl border border-line bg-white px-4 py-3.5 font-display text-sm font-bold text-ink shadow-xs transition-colors hover:border-royal/40 hover:text-royal cursor-pointer"
+              >
+                <FileText size={15} className="text-royal" />
+                <span>Résumé</span>
+              </button>
+              <a
+                href={`mailto:${profile.email}`}
+                className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-royal via-indigo-600 to-royal px-4 py-3.5 font-display text-sm font-bold text-white shadow-lg shadow-royal/25 transition-transform active:scale-[0.98]"
+              >
+                <Sparkles size={15} />
+                <span>Let's talk</span>
+                <ArrowUpRight size={15} />
+              </a>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

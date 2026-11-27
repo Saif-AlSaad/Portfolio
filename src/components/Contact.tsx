@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowUp, ArrowUpRight, Check, Copy, Mail, CalendarClock } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Check, Copy, Mail, CalendarClock, FileText } from "lucide-react";
 import { profile } from "../data/portfolio";
 import { FadeUp, SplitWords } from "./typography";
 import { scrollTo } from "../lib/lenis";
@@ -25,7 +25,7 @@ function LocalClock() {
   return <span className="tabular-nums">{time} BST</span>;
 }
 
-export default function Contact() {
+export default function Contact({ onOpenResume }: { onOpenResume: () => void }) {
   const [copied, setCopied] = useState(false);
 
   const copyEmail = async () => {
@@ -60,8 +60,8 @@ export default function Contact() {
                 </h2>
                 <FadeUp delay={0.25}>
                   <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-smoke">
-                    Full-time roles, internships, freelance builds or research collaborations — my inbox is open and I
-                    reply within 24 hours.
+                    Seeking entry-level QA Engineer, SDET, or Software Quality Engineer roles — as well as full-stack
+                    collaborations. My inbox is open and I reply within 24 hours.
                   </p>
                 </FadeUp>
 
@@ -88,7 +88,7 @@ export default function Contact() {
                 <FadeUp delay={0.45}>
                   <p className="mt-8 flex items-center justify-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-smoke">
                     <CalendarClock size={13} className="text-royal" />
-                    Currently booking — Summer & Fall 2026
+                    Seeking entry-level QA Engineer · SDET · Software Quality Engineer roles
                   </p>
                 </FadeUp>
               </div>
@@ -122,6 +122,15 @@ export default function Contact() {
                 </a>
               );
             })}
+            <button
+              type="button"
+              onClick={onOpenResume}
+              className="group flex items-center gap-2.5 rounded-full border border-line bg-white px-5 py-3 text-sm font-medium text-smoke shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-royal/40 hover:text-royal cursor-pointer"
+            >
+              <FileText size={15} />
+              View résumé
+              <ArrowUpRight size={13} className="opacity-0 transition-all duration-300 group-hover:rotate-45 group-hover:opacity-100" />
+            </button>
           </div>
         </FadeUp>
 

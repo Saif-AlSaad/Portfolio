@@ -10,9 +10,11 @@ import Projects from "./components/Projects";
 import Journey from "./components/Journey";
 import Research from "./components/Research";
 import Contact from "./components/Contact";
+import ResumeModal from "./components/ResumeModal";
 
 export default function App() {
   const [loading, setLoading] = useState(true);
+  const [resumeOpen, setResumeOpen] = useState(false);
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 90, damping: 24, mass: 0.4 });
 
@@ -43,17 +45,19 @@ export default function App() {
         style={{ scaleX: progress }}
       />
 
-      <Navbar started={!loading} />
+      <Navbar started={!loading} onOpenResume={() => setResumeOpen(true)} />
 
       <main>
-        <Hero started={!loading} />
+        <Hero started={!loading} onOpenResume={() => setResumeOpen(true)} />
         <About />
         <Skills />
         <Projects />
         <Journey />
-        <Research />
-        <Contact />
+        <Research onOpenResume={() => setResumeOpen(true)} />
+        <Contact onOpenResume={() => setResumeOpen(true)} />
       </main>
+
+      <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
     </div>
   );
 }

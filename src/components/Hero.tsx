@@ -1,13 +1,13 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowRight, Download } from "lucide-react";
+import { ArrowRight, Download, FileText } from "lucide-react";
 import { profile, about, trustedBy } from "../data/portfolio";
 import { Counter, EASE } from "./typography";
 import Marquee from "./Marquee";
 import { scrollTo } from "../lib/lenis";
 import HeroCard from "./HeroCard";
 
-export default function Hero({ started }: { started: boolean }) {
+export default function Hero({ started, onOpenResume }: { started: boolean; onOpenResume: () => void }) {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const yCard = useTransform(scrollYProgress, [0, 1], [0, -80]);
@@ -66,15 +66,14 @@ export default function Hero({ started }: { started: boolean }) {
               transition={{ duration: 0.8, ease: EASE, delay: 0.65 }}
               className="mt-6 max-w-xl text-lg leading-relaxed text-smoke"
             >
-              Full-stack developer & AI researcher with 5+ years turning ambiguous ideas into production systems —
-              from LLM developer tools to climate-vision models.
+              {profile.tagline}
             </motion.p>
 
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={started ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.8, ease: EASE, delay: 0.8 }}
-              className="mt-9 flex flex-wrap items-center gap-4"
+              className="mt-9 flex flex-wrap items-center gap-3.5"
             >
               <button
                 onClick={() => scrollTo("#work")}
@@ -83,12 +82,21 @@ export default function Hero({ started }: { started: boolean }) {
                 View projects
                 <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
               </button>
+              <button
+                type="button"
+                onClick={onOpenResume}
+                className="group flex items-center gap-2.5 rounded-full border border-ink/15 bg-white px-6 py-3.5 font-semibold text-ink shadow-sm transition-all duration-300 hover:border-royal/40 hover:text-royal cursor-pointer"
+              >
+                <FileText size={16} className="text-royal transition-transform duration-300 group-hover:scale-110" />
+                View résumé
+              </button>
               <a
                 href={profile.resumeUrl}
-                className="group flex items-center gap-2.5 rounded-full border border-ink/15 bg-white px-7 py-3.5 font-semibold text-ink shadow-sm transition-all duration-300 hover:border-ink/40"
+                download={profile.resumeFileName}
+                className="group flex items-center gap-2.5 rounded-full border border-line bg-white/80 px-6 py-3.5 font-semibold text-smoke shadow-sm transition-all duration-300 hover:border-ink/40 hover:text-ink"
               >
-                <Download size={16} className="text-smoke transition-transform duration-300 group-hover:translate-y-0.5" />
-                Download résumé
+                <Download size={16} className="text-smoke transition-transform duration-300 group-hover:translate-y-0.5 group-hover:text-ink" />
+                Download PDF
               </a>
             </motion.div>
           </div>
@@ -124,7 +132,7 @@ export default function Hero({ started }: { started: boolean }) {
           className="mt-16 pb-16"
         >
           <p className="mb-6 text-center font-mono text-[10px] uppercase tracking-[0.35em] text-smoke">
-            Trusted by teams & communities
+            Core focus &amp; community
           </p>
           <Marquee
             items={trustedBy}

@@ -3,26 +3,28 @@ import { FileText, ArrowUpRight, Microscope, Trophy, Code2 } from "lucide-react"
 import { publications, researchInterests } from "../data/portfolio";
 import { EASE, FadeUp, SectionHeading } from "./typography";
 import { cn } from "../utils/cn";
+import { scrollTo } from "../lib/lenis";
 
 const statusStyles: Record<string, string> = {
   Published: "bg-mint/10 text-mint",
   "Under Review": "bg-amber-500/10 text-amber-600",
   Preprint: "bg-sky-500/10 text-sky-600",
+  "Undergraduate Thesis": "bg-royal/10 text-royal",
 };
 
-export default function Research() {
+export default function Research({ onOpenResume }: { onOpenResume: () => void }) {
   return (
     <section id="research" className="relative border-t border-line bg-cloud px-6 py-24 md:px-10 md:py-36">
       <div className="mx-auto max-w-[1200px]">
         <SectionHeading
           index="05"
           eyebrow="Scholarship"
-          title="Research & publications"
-          accentWord="publications"
+          title="Thesis & research"
+          accentWord="research"
           right={
             <p className="flex max-w-xs items-start gap-3 text-sm leading-relaxed text-smoke">
               <Microscope size={16} className="mt-0.5 shrink-0 text-royal" />
-              Peer-reviewed work on making AI systems cheaper, safer and more useful.
+              Undergraduate thesis applying ensemble machine learning and SHAP explainability to software defect prediction.
             </p>
           }
         />
@@ -70,6 +72,17 @@ export default function Research() {
                   <a
                     key={link.label}
                     href={link.href}
+                    target={link.href.startsWith("http") ? "_blank" : undefined}
+                    rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                    onClick={(e) => {
+                      if (link.href === "#resume") {
+                        e.preventDefault();
+                        onOpenResume();
+                      } else if (link.href.startsWith("#")) {
+                        e.preventDefault();
+                        scrollTo(link.href);
+                      }
+                    }}
                     className="group/link flex items-center gap-1.5 rounded-full border border-line bg-white px-3.5 py-1.5 font-mono text-[10px] font-medium uppercase tracking-wider text-smoke transition-colors hover:border-royal hover:text-royal"
                   >
                     {link.label === "Code" || link.label === "Benchmark" ? <Code2 size={11} /> : <FileText size={11} />}

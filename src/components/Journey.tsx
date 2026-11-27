@@ -13,7 +13,7 @@ export default function Journey() {
           {/* experience timeline */}
           <div className="lg:col-span-7">
             <FadeUp>
-              <p className="mb-8 font-mono text-[11px] uppercase tracking-[0.3em] text-smoke">Professional experience</p>
+              <p className="mb-8 font-mono text-[11px] uppercase tracking-[0.3em] text-smoke">Leadership &amp; experience</p>
             </FadeUp>
 
             <div className="relative space-y-10 border-l-2 border-line pl-8 md:pl-10">

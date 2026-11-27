@@ -1,15 +1,15 @@
 import { motion } from "framer-motion";
-import { Braces, Layout, Server, BrainCircuit, Cloud, PenTool, FlaskConical } from "lucide-react";
+import { ShieldCheck, Braces, Layout, Database, BrainCircuit, Wrench, FlaskConical } from "lucide-react";
 import { skillGroups, topSkills, exploringNow } from "../data/portfolio";
 import { EASE, FadeUp, SectionHeading } from "./typography";
 
 const icons: Record<string, typeof Braces> = {
+  qa: ShieldCheck,
   languages: Braces,
-  frontend: Layout,
-  backend: Server,
-  ai: BrainCircuit,
-  devops: Cloud,
-  design: PenTool,
+  web: Layout,
+  databases: Database,
+  ml: BrainCircuit,
+  tools: Wrench,
 };
 
 export default function Skills() {
