@@ -19,7 +19,7 @@ export default function Projects() {
               href="https://github.com/Saif-AlSaad"
               target="_blank"
               rel="noreferrer"
-              className="group flex items-center gap-2 rounded-full border border-line bg-white px-5 py-2.5 text-sm font-semibold text-smoke shadow-sm transition-colors hover:border-royal/40 hover:text-royal"
+              className="group flex items-center gap-2 rounded-full border border-line bg-surface px-5 py-2.5 text-sm font-semibold text-smoke shadow-sm transition-colors hover:border-royal/40 hover:text-royal"
             >
               <GithubIcon size={15} />
               GitHub archive
@@ -51,7 +51,7 @@ export default function Projects() {
                     className="h-full min-h-[280px] w-full object-cover transition-transform duration-700 group-hover:scale-[1.04] lg:min-h-[380px]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-ink/30 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-                  <span className="absolute left-5 top-5 rounded-full bg-white/90 px-3.5 py-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.15em] text-ink backdrop-blur">
+                  <span className="absolute left-5 top-5 rounded-full bg-white/90 dark:bg-slate-900/85 dark:border dark:border-white/10 px-3.5 py-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.15em] text-ink backdrop-blur">
                     {project.category} · {project.year}
                   </span>
                 </div>
@@ -136,7 +136,7 @@ export default function Projects() {
           <FadeUp>
             <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
               <div>
-                <div className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3.5 py-1.5 shadow-xs">
+                <div className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-1.5 shadow-xs">
                   <Gamepad2 size={14} className="text-royal" />
                   <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-smoke">
                     Side quests · Built for fun
@@ -164,7 +164,7 @@ export default function Projects() {
                       loading="lazy"
                       className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
-                    <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-ink backdrop-blur">
+                    <span className="absolute left-4 top-4 rounded-full bg-white/90 dark:bg-slate-900/85 dark:border dark:border-white/10 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-ink backdrop-blur">
                       {game.genre}
                     </span>
                   </div>

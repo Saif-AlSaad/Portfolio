@@ -83,7 +83,7 @@ export default function Research({ onOpenResume }: { onOpenResume: () => void })
                         scrollTo(link.href);
                       }
                     }}
-                    className="group/link flex items-center gap-1.5 rounded-full border border-line bg-white px-3.5 py-1.5 font-mono text-[10px] font-medium uppercase tracking-wider text-smoke transition-colors hover:border-royal hover:text-royal"
+                    className="group/link flex items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 py-1.5 font-mono text-[10px] font-medium uppercase tracking-wider text-smoke transition-colors hover:border-royal hover:text-royal"
                   >
                     {link.label === "Code" || link.label === "Benchmark" ? <Code2 size={11} /> : <FileText size={11} />}
                     {link.label}
@@ -97,7 +97,7 @@ export default function Research({ onOpenResume }: { onOpenResume: () => void })
 
         {/* research interests */}
         <FadeUp delay={0.1}>
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 rounded-2xl border border-line bg-white px-6 py-5 shadow-sm">
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 rounded-2xl border border-line bg-surface px-6 py-5 shadow-sm">
             <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-smoke">Focus areas</span>
             {researchInterests.map((interest) => (
               <span

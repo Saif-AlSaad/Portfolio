@@ -14,7 +14,7 @@ const icons: Record<string, typeof Braces> = {
 
 export default function Skills() {
   return (
-    <section id="arsenal" className="relative border-t border-line bg-white px-6 py-24 md:px-10 md:py-36">
+    <section id="arsenal" className="relative border-t border-line bg-white dark:bg-[#0b1120] px-6 py-24 md:px-10 md:py-36">
       <div className="mx-auto max-w-[1200px]">
         <SectionHeading index="02" eyebrow="Core competencies" title="Technical depth, measured" accentWord="measured" />
 

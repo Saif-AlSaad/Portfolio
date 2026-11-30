@@ -117,7 +117,7 @@ export default function ResumeModal({ open, onClose }: ResumeModalProps) {
             transition={{ type: "spring", damping: 28, stiffness: 320 }}
             onClick={(e) => e.stopPropagation()}
             data-lenis-prevent
-            className="relative flex h-[92vh] max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-white/25 bg-white shadow-2xl"
+            className="relative flex h-[92vh] max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-white/25 dark:border-white/15 bg-surface shadow-2xl"
           >
             {/* Top bar */}
             <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-line bg-cloud/70 px-5 py-3.5 backdrop-blur">
@@ -137,12 +137,12 @@ export default function ResumeModal({ open, onClose }: ResumeModalProps) {
 
               <div className="flex flex-wrap items-center gap-2">
                 {/* View toggle */}
-                <div className="inline-flex rounded-full border border-line bg-white p-0.5 text-xs font-semibold">
+                <div className="inline-flex rounded-full border border-line bg-surface p-0.5 text-xs font-semibold">
                   <button
                     type="button"
                     onClick={() => setViewMode("resume")}
                     className={`rounded-full px-3 py-1 transition-colors cursor-pointer ${
-                      viewMode === "resume" ? "bg-ink text-white" : "text-smoke hover:text-ink"
+                      viewMode === "resume" ? "bg-ink text-white dark:bg-royal" : "text-smoke hover:text-ink"
                     }`}
                   >
                     Full View
@@ -151,7 +151,7 @@ export default function ResumeModal({ open, onClose }: ResumeModalProps) {
                     type="button"
                     onClick={() => setViewMode("pdf")}
                     className={`rounded-full px-3 py-1 transition-colors cursor-pointer ${
-                      viewMode === "pdf" ? "bg-ink text-white" : "text-smoke hover:text-ink"
+                      viewMode === "pdf" ? "bg-ink text-white dark:bg-royal" : "text-smoke hover:text-ink"
                     }`}
                   >
                     PDF
@@ -162,7 +162,7 @@ export default function ResumeModal({ open, onClose }: ResumeModalProps) {
                   href={profile.resumeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3.5 py-1.5 text-xs font-semibold text-smoke transition-colors hover:border-royal/40 hover:text-royal"
+                  className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs font-semibold text-smoke transition-colors hover:border-royal/40 hover:text-royal"
                 >
                   <ExternalLink size={13} />
                   Open PDF
@@ -180,7 +180,7 @@ export default function ResumeModal({ open, onClose }: ResumeModalProps) {
                   onClick={onClose}
                   aria-label="Close resume modal"
                   title="Close (Esc)"
-                  className="grid h-8 w-8 place-items-center rounded-full bg-white text-smoke border border-line transition-colors hover:bg-line/50 hover:text-ink cursor-pointer"
+                  className="grid h-8 w-8 place-items-center rounded-full bg-surface text-smoke border border-line transition-colors hover:bg-line/50 hover:text-ink cursor-pointer"
                 >
                   <X size={15} />
                 </button>
@@ -339,7 +339,7 @@ export default function ResumeModal({ open, onClose }: ResumeModalProps) {
                   </h3>
                   <div className="space-y-4">
                     {resumeProjects.map((project) => (
-                      <div key={project.title} className="rounded-xl border border-line/80 bg-white p-4">
+                      <div key={project.title} className="rounded-xl border border-line/80 bg-cloud/40 p-4">
                         <p className="font-display text-sm font-bold text-ink">
                           {project.title}{" "}
                           <span className="font-normal text-smoke">— {project.subtitle}</span>

@@ -12,6 +12,15 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Sora:wght@400;500;600;700;800&display=swap"
     rel="stylesheet" />
   <title>Saif Al Saad — Software Engineer</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("theme");
+        var isDark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.classList.toggle("dark", isDark);
+      } catch (e) {}
+    })();
+  </script>
 </head>
 
 <body>

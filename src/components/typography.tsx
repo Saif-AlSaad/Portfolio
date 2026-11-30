@@ -98,7 +98,7 @@ export function SectionHeading({ index, eyebrow, title, accentWord, className, r
   return (
     <div className={cn("mb-14 md:mb-16", className)}>
       <FadeUp y={16}>
-        <div className="inline-flex items-center gap-2.5 rounded-full border border-line bg-white px-4 py-2 shadow-sm">
+        <div className="inline-flex items-center gap-2.5 rounded-full border border-line bg-surface px-4 py-2 shadow-sm">
           <span className="font-mono text-[11px] font-medium text-royal">{index}</span>
           <span className="h-3 w-px bg-line" />
           <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-smoke">{eyebrow}</span>

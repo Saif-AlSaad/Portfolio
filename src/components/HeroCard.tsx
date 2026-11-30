@@ -77,7 +77,7 @@ export default function HeroCard({ started }: { started: boolean }) {
           animate={started ? { opacity: 1, y: 0, scale: 1 } : {}}
           transition={{ duration: 0.7, ease: EASE, delay: 0.9 }}
           whileHover={{ y: -3, scale: 1.03 }}
-          className="absolute right-3 -bottom-3 z-30 flex items-center gap-2 rounded-full border border-mint/25 bg-white/95 px-4 py-2 shadow-[0_8px_24px_rgba(14,169,104,0.18)] backdrop-blur-md"
+          className="absolute right-3 -bottom-3 z-30 flex items-center gap-2 rounded-full border border-mint/25 bg-white/95 dark:bg-slate-900/95 px-4 py-2 shadow-[0_8px_24px_rgba(14,169,104,0.18)] backdrop-blur-md"
         >
           <span className="relative flex h-2 w-2">
             <span className="absolute h-full w-full animate-ping rounded-full bg-mint opacity-75" />
@@ -101,7 +101,7 @@ export default function HeroCard({ started }: { started: boolean }) {
           initial={{ opacity: 0, y: 40 }}
           animate={started ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.9, ease: EASE, delay: 0.55 }}
-          className="group relative overflow-hidden rounded-[2.2rem] border border-line/80 bg-white p-5 sm:p-6 shadow-[0_20px_50px_-12px_rgba(12,18,34,0.12),0_1px_2px_rgba(12,18,34,0.04)] backdrop-blur-2xl transition-all duration-300 hover:shadow-[0_26px_65px_-12px_rgba(37,99,235,0.2)]"
+          className="group relative overflow-hidden rounded-[2.2rem] border border-line/80 bg-surface p-5 sm:p-6 shadow-[0_20px_50px_-12px_rgba(12,18,34,0.12),0_1px_2px_rgba(12,18,34,0.04)] dark:shadow-[0_20px_50px_-12px_rgba(0,0,0,0.65)] backdrop-blur-2xl transition-all duration-300 hover:shadow-[0_26px_65px_-12px_rgba(37,99,235,0.2)]"
         >
           {/* Dynamic Cursor Spotlight Glare */}
           <div
@@ -182,7 +182,7 @@ export default function HeroCard({ started }: { started: boolean }) {
               exit={{ scale: 0.92, opacity: 0, y: 15 }}
               transition={{ type: "spring", damping: 26, stiffness: 320 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-h-[92vh] max-w-md sm:max-w-lg w-full overflow-hidden rounded-3xl border border-white/20 bg-white/95 p-3 sm:p-4 shadow-2xl backdrop-blur-xl"
+              className="relative max-h-[92vh] max-w-md sm:max-w-lg w-full overflow-hidden rounded-3xl border border-white/20 dark:border-white/12 bg-white/95 dark:bg-slate-900/95 p-3 sm:p-4 shadow-2xl backdrop-blur-xl"
             >
               {/* Modal Header */}
               <div className="flex items-center justify-between pb-3 px-1 border-b border-line">

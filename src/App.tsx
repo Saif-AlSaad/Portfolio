@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { initLenis, getLenis } from "./lib/lenis";
+import { useTheme } from "./lib/theme";
 import Preloader from "./components/Preloader";
 import Navbar from "./components/Navbar";
+import PullCord from "./components/PullCord";
 import Hero from "./components/Hero";
 import About from "./components/About";
 import Skills from "./components/Skills";
@@ -15,6 +17,7 @@ import ResumeModal from "./components/ResumeModal";
 export default function App() {
   const [loading, setLoading] = useState(true);
   const [resumeOpen, setResumeOpen] = useState(false);
+  const { theme, toggleTheme } = useTheme();
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 90, damping: 24, mass: 0.4 });
 
@@ -46,6 +49,7 @@ export default function App() {
       />
 
       <Navbar started={!loading} onOpenResume={() => setResumeOpen(true)} />
+      <PullCord theme={theme} started={!loading} onToggle={toggleTheme} />
 
       <main>
         <Hero started={!loading} onOpenResume={() => setResumeOpen(true)} />

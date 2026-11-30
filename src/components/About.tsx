@@ -69,7 +69,7 @@ export default function About() {
                     alt="Workspace"
                     className="h-[112%] w-full object-cover"
                   />
-                  <span className="absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-ink backdrop-blur">
+                  <span className="absolute bottom-3 left-3 rounded-full bg-white/90 dark:bg-slate-900/85 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-ink backdrop-blur">
                     The workspace · Dhaka
                   </span>
                 </div>
@@ -78,7 +78,7 @@ export default function About() {
 
             {/* Academic Standing Card */}
             <FadeUp delay={0.15}>
-              <div className="mt-6 flex items-center justify-between rounded-2xl border border-line bg-white p-5 shadow-xs transition-all duration-300 hover:border-royal/30 hover:shadow-md">
+              <div className="mt-6 flex items-center justify-between rounded-2xl border border-line bg-surface p-5 shadow-xs transition-all duration-300 hover:border-royal/30 hover:shadow-md">
                 <div className="flex items-center gap-3.5">
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-royal via-royal to-indigo-600 text-white shadow-md shadow-royal/25">
                     <GraduationCap size={22} />
@@ -104,7 +104,7 @@ export default function About() {
             </FadeUp>
 
             <FadeUp delay={0.2}>
-              <blockquote className="mt-6 rounded-2xl border-l-4 border-royal bg-white p-6 shadow-sm">
+              <blockquote className="mt-6 rounded-2xl border-l-4 border-royal bg-surface p-6 shadow-sm">
                 <p className="font-display text-lg font-medium leading-relaxed tracking-tight">
                   "Quality is never an accident — it is the result of intelligent effort, clear design, and relentless testing."
                 </p>

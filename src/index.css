@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
   --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
@@ -12,6 +14,19 @@
   --color-royal-deep: #1d4ed8;
   --color-mint: #0ea968;
   --color-line: rgba(12, 18, 34, 0.09);
+  --color-surface: #ffffff;
+}
+
+.dark {
+  color-scheme: dark;
+  --color-cloud: #070b14;
+  --color-ink: #f1f5f9;
+  --color-smoke: #94a3b8;
+  --color-royal: #3b82f6;
+  --color-royal-deep: #2563eb;
+  --color-mint: #34d399;
+  --color-line: rgba(255, 255, 255, 0.1);
+  --color-surface: #0f172a;
 }
 
 html {
@@ -25,6 +40,17 @@ body {
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Smooth circular View Transition for PullCord theme toggle */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  z-index: 9999;
 }
 
 ::selection {
@@ -46,6 +72,12 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: #aeb9cc;
 }
+.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
 
 /* Gradient brand text */
 .text-gradient {
@@ -54,19 +86,29 @@ body {
   background-clip: text;
   color: transparent;
 }
+.dark .text-gradient {
+  background-image: linear-gradient(95deg, #60a5fa 10%, #a78bfa 55%, #38bdf8 95%);
+}
 
 /* Professional card */
 .card {
-  background: #fff;
+  background: var(--color-surface);
   border: 1px solid var(--color-line);
   box-shadow: 0 1px 2px rgba(12, 18, 34, 0.04), 0 12px 32px -12px rgba(12, 18, 34, 0.08);
   transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.3s ease;
+    border-color 0.3s ease, background-color 0.25s ease;
 }
 .card:hover {
   transform: translateY(-4px);
   border-color: rgba(37, 99, 235, 0.35);
   box-shadow: 0 2px 4px rgba(12, 18, 34, 0.05), 0 24px 48px -12px rgba(37, 99, 235, 0.16);
+}
+.dark .card {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 18px 40px -14px rgba(0, 0, 0, 0.65);
+}
+.dark .card:hover {
+  border-color: rgba(59, 130, 246, 0.45);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45), 0 24px 52px -12px rgba(37, 99, 235, 0.25);
 }
 
 /* Faint precision grid for hero */
@@ -75,6 +117,10 @@ body {
     linear-gradient(to bottom, rgba(12, 18, 34, 0.045) 1px, transparent 1px);
   background-size: 34px 34px;
   mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, black 35%, transparent 78%);
+}
+.dark .bg-grid-faint {
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
 }
 
 /* Slow drifting mesh blobs */

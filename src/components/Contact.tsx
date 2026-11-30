@@ -49,7 +49,7 @@ export default function Contact({ onOpenResume }: { onOpenResume: () => void }) 
             <div className="card relative overflow-hidden rounded-[calc(2rem-1.5px)] px-7 py-14 text-center hover:transform-none md:px-14 md:py-20" style={{ transform: "none" }}>
               <div className="bg-grid-faint absolute inset-0" />
               <div className="relative">
-                <p className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2 font-mono text-[10px] uppercase tracking-[0.25em] text-smoke shadow-sm">
+                <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 font-mono text-[10px] uppercase tracking-[0.25em] text-smoke shadow-sm">
                   <span className="text-royal">06</span> Get in touch
                 </p>
                 <h2 className="mx-auto mt-7 max-w-3xl font-display text-[clamp(2.4rem,5.5vw,4.2rem)] font-extrabold leading-[1.06] tracking-tight">
@@ -77,7 +77,7 @@ export default function Contact({ onOpenResume }: { onOpenResume: () => void }) 
                     </a>
                     <button
                       onClick={copyEmail}
-                      className="flex items-center gap-2 rounded-full border border-line bg-white px-6 py-4 text-sm font-semibold text-smoke shadow-sm transition-colors hover:text-ink"
+                      className="flex items-center gap-2 rounded-full border border-line bg-surface px-6 py-4 text-sm font-semibold text-smoke shadow-sm transition-colors hover:text-ink"
                     >
                       {copied ? <Check size={15} className="text-mint" /> : <Copy size={15} />}
                       {copied ? "Copied" : "Copy email"}
@@ -114,7 +114,7 @@ export default function Contact({ onOpenResume }: { onOpenResume: () => void }) 
                   href={social.href}
                   target={social.href.startsWith("mailto") ? undefined : "_blank"}
                   rel="noreferrer"
-                  className="group flex items-center gap-2.5 rounded-full border border-line bg-white px-5 py-3 text-sm font-medium text-smoke shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-royal/40 hover:text-royal"
+                  className="group flex items-center gap-2.5 rounded-full border border-line bg-surface px-5 py-3 text-sm font-medium text-smoke shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-royal/40 hover:text-royal"
                 >
                   <Icon size={15} />
                   {social.label}
@@ -125,7 +125,7 @@ export default function Contact({ onOpenResume }: { onOpenResume: () => void }) 
             <button
               type="button"
               onClick={onOpenResume}
-              className="group flex items-center gap-2.5 rounded-full border border-line bg-white px-5 py-3 text-sm font-medium text-smoke shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-royal/40 hover:text-royal cursor-pointer"
+              className="group flex items-center gap-2.5 rounded-full border border-line bg-surface px-5 py-3 text-sm font-medium text-smoke shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-royal/40 hover:text-royal cursor-pointer"
             >
               <FileText size={15} />
               View résumé
@@ -146,7 +146,7 @@ export default function Contact({ onOpenResume }: { onOpenResume: () => void }) 
           </p>
           <button onClick={() => scrollTo(0)} className="group flex items-center gap-2 transition-colors hover:text-ink">
             Back to top
-            <span className="grid h-8 w-8 place-items-center rounded-full border border-line bg-white transition-all duration-300 group-hover:-translate-y-1 group-hover:border-royal group-hover:text-royal">
+            <span className="grid h-8 w-8 place-items-center rounded-full border border-line bg-surface transition-all duration-300 group-hover:-translate-y-1 group-hover:border-royal group-hover:text-royal">
               <ArrowUp size={13} />
             </span>
           </button>

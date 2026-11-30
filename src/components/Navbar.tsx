@@ -61,15 +61,15 @@ export default function Navbar({ started, onOpenResume }: { started: boolean; on
       >
         <nav
           onMouseLeave={() => setHoveredHref(null)}
-          className="pointer-events-auto relative flex items-center gap-1 sm:gap-1.5 rounded-full border border-white/70 bg-white/80 p-1.5 pl-2 shadow-[0_12px_36px_-6px_rgba(12,18,34,0.08),0_2px_8px_rgba(12,18,34,0.04)] backdrop-blur-2xl ring-1 ring-black/[0.04] transition-all duration-300 hover:shadow-[0_18px_48px_-8px_rgba(37,99,235,0.12),0_4px_14px_rgba(12,18,34,0.05)]"
+          className="pointer-events-auto relative flex items-center gap-1 sm:gap-1.5 rounded-full border border-white/70 bg-white/80 dark:border-white/12 dark:bg-slate-900/80 p-1.5 pl-2 shadow-[0_12px_36px_-6px_rgba(12,18,34,0.08),0_2px_8px_rgba(12,18,34,0.04)] dark:shadow-[0_12px_36px_-6px_rgba(0,0,0,0.5)] backdrop-blur-2xl ring-1 ring-black/[0.04] dark:ring-white/[0.05] transition-all duration-300 hover:shadow-[0_18px_48px_-8px_rgba(37,99,235,0.12),0_4px_14px_rgba(12,18,34,0.05)]"
         >
           {/* Top subtle gloss highlight */}
-          <div className="pointer-events-none absolute inset-x-6 top-0 h-[1px] bg-gradient-to-r from-transparent via-white to-transparent" />
+          <div className="pointer-events-none absolute inset-x-6 top-0 h-[1px] bg-gradient-to-r from-transparent via-white dark:via-white/20 to-transparent" />
 
           {/* Brand Logo & Name */}
           <button
             onClick={() => scrollTo(0)}
-            className="group mr-1 sm:mr-2 flex items-center gap-2.5 rounded-full py-1 pl-1 pr-2.5 transition-all duration-200 hover:bg-slate-100/70"
+            className="group mr-1 sm:mr-2 flex items-center gap-2.5 rounded-full py-1 pl-1 pr-2.5 transition-all duration-200 hover:bg-slate-100/70 dark:hover:bg-white/10"
             title="Scroll to top"
           >
             {/* Avatar badge with live pulse indicator */}
@@ -77,7 +77,7 @@ export default function Navbar({ started, onOpenResume }: { started: boolean; on
               SA
               <span className="absolute -bottom-0.5 -right-0.5 flex h-2.5 w-2.5">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-mint opacity-75" />
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full border border-white bg-mint" />
+                <span className="relative inline-flex h-2.5 w-2.5 rounded-full border border-white dark:border-slate-900 bg-mint" />
               </span>
             </div>
 
@@ -109,7 +109,7 @@ export default function Navbar({ started, onOpenResume }: { started: boolean; on
                   {isHovered && (
                     <motion.span
                       layoutId="nav-hover-pill"
-                      className="absolute inset-0 rounded-full bg-slate-900/[0.05]"
+                      className="absolute inset-0 rounded-full bg-slate-900/[0.05] dark:bg-white/[0.08]"
                       transition={{ type: "spring", stiffness: 420, damping: 32 }}
                     />
                   )}
@@ -133,7 +133,7 @@ export default function Navbar({ started, onOpenResume }: { started: boolean; on
           <button
             type="button"
             onClick={onOpenResume}
-            className="hidden items-center gap-1.5 rounded-full border border-line bg-white/80 px-3.5 py-1.5 text-[12px] font-semibold text-ink transition-all duration-200 hover:border-royal/40 hover:text-royal md:flex cursor-pointer"
+            className="hidden items-center gap-1.5 rounded-full border border-line bg-white/80 dark:bg-white/[0.06] px-3.5 py-1.5 text-[12px] font-semibold text-ink transition-all duration-200 hover:border-royal/40 hover:text-royal dark:hover:bg-white/10 md:flex cursor-pointer"
           >
             <FileText size={13} className="text-royal" />
             <span>Résumé</span>
@@ -142,13 +142,13 @@ export default function Navbar({ started, onOpenResume }: { started: boolean; on
           {/* CTA: Let's talk */}
           <a
             href={`mailto:${profile.email}`}
-            className="group relative ml-1 hidden items-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-ink via-slate-900 to-ink px-4 py-2 text-[13px] font-semibold text-white shadow-md shadow-ink/15 transition-all duration-300 hover:shadow-lg hover:shadow-royal/20 hover:scale-[1.02] active:scale-[0.98] md:flex"
+            className="group relative ml-1 hidden items-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-slate-900 via-slate-950 to-slate-900 dark:from-royal dark:via-indigo-600 dark:to-royal px-4 py-2 text-[13px] font-semibold text-white shadow-md shadow-ink/15 dark:shadow-royal/25 transition-all duration-300 hover:shadow-lg hover:shadow-royal/20 hover:scale-[1.02] active:scale-[0.98] md:flex"
           >
             {/* Shimmer sweep effect */}
             <span className="pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent via-white/15 to-transparent -translate-x-full transition-transform duration-700 ease-in-out group-hover:translate-x-full" />
 
             <span className="relative z-10">Let's talk</span>
-            <span className="relative z-10 flex h-4 w-4 items-center justify-center rounded-full bg-white/15 transition-transform duration-300 group-hover:bg-royal group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+            <span className="relative z-10 flex h-4 w-4 items-center justify-center rounded-full bg-white/15 transition-transform duration-300 group-hover:bg-royal dark:group-hover:bg-white/25 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
               <ArrowUpRight size={11} strokeWidth={2.6} />
             </span>
           </a>
@@ -157,7 +157,7 @@ export default function Navbar({ started, onOpenResume }: { started: boolean; on
           <button
             onClick={() => setOpen(!open)}
             aria-label="Toggle menu"
-            className="ml-1 grid h-9 w-9 place-items-center rounded-full border border-line bg-white/60 text-ink shadow-xs transition-colors hover:bg-slate-100 lg:hidden"
+            className="ml-1 grid h-9 w-9 place-items-center rounded-full border border-line bg-white/60 dark:bg-white/[0.06] text-ink shadow-xs transition-colors hover:bg-slate-100 dark:hover:bg-white/10 lg:hidden"
           >
             {open ? <X size={16} /> : <Menu size={16} />}
           </button>
@@ -172,7 +172,7 @@ export default function Navbar({ started, onOpenResume }: { started: boolean; on
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -12, scale: 0.98 }}
             transition={{ duration: 0.35, ease: EASE }}
-            className="fixed inset-x-4 top-20 z-[99] overflow-hidden rounded-3xl border border-white/70 bg-white/95 p-5 shadow-2xl shadow-ink/15 backdrop-blur-2xl sm:max-w-md sm:mx-auto"
+            className="fixed inset-x-4 top-20 z-[99] overflow-hidden rounded-3xl border border-white/70 bg-white/95 dark:border-white/12 dark:bg-slate-900/95 p-5 shadow-2xl shadow-ink/15 dark:shadow-black/60 backdrop-blur-2xl sm:max-w-md sm:mx-auto"
           >
             {/* Availability status badge in mobile menu */}
             <div className="mb-3 flex items-center justify-between border-b border-line pb-3">
@@ -216,7 +216,7 @@ export default function Navbar({ started, onOpenResume }: { started: boolean; on
                   setOpen(false);
                   setTimeout(() => onOpenResume(), 300);
                 }}
-                className="flex w-full items-center justify-center gap-2 rounded-2xl border border-line bg-white px-4 py-3.5 font-display text-sm font-bold text-ink shadow-xs transition-colors hover:border-royal/40 hover:text-royal cursor-pointer"
+                className="flex w-full items-center justify-center gap-2 rounded-2xl border border-line bg-surface px-4 py-3.5 font-display text-sm font-bold text-ink shadow-xs transition-colors hover:border-royal/40 hover:text-royal cursor-pointer"
               >
                 <FileText size={15} className="text-royal" />
                 <span>Résumé</span>

@@ -5,7 +5,7 @@ import { EASE, FadeUp, SectionHeading } from "./typography";
 
 export default function Journey() {
   return (
-    <section id="journey" className="relative border-t border-line bg-white px-6 py-24 md:px-10 md:py-36">
+    <section id="journey" className="relative border-t border-line bg-white dark:bg-[#0b1120] px-6 py-24 md:px-10 md:py-36">
       <div className="mx-auto max-w-[1200px]">
         <SectionHeading index="04" eyebrow="Career" title="Experience & education" accentWord="Experience" />
 
@@ -27,7 +27,7 @@ export default function Journey() {
                   className="group relative"
                 >
                   {/* timeline node */}
-                  <span className="absolute -left-[41px] top-1.5 grid h-5 w-5 place-items-center rounded-full border-2 border-royal bg-white transition-colors duration-300 group-hover:bg-royal md:-left-[49px]">
+                  <span className="absolute -left-[41px] top-1.5 grid h-5 w-5 place-items-center rounded-full border-2 border-royal bg-white dark:bg-[#0b1120] transition-colors duration-300 group-hover:bg-royal md:-left-[49px]">
                     <span className="h-1.5 w-1.5 rounded-full bg-royal transition-colors duration-300 group-hover:bg-white" />
                   </span>
 

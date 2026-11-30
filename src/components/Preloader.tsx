@@ -28,7 +28,7 @@ export default function Preloader({ onComplete }: PreloaderProps) {
 
   return (
     <motion.div
-      className="fixed inset-0 z-[1000] flex flex-col items-center justify-center bg-white"
+      className="fixed inset-0 z-[1000] flex flex-col items-center justify-center bg-white text-ink dark:bg-[#070b14]"
       initial={{ y: 0 }}
       animate={done ? { y: "-100%" } : {}}
       transition={{ duration: 0.9, ease: EASE }}

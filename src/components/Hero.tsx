@@ -85,7 +85,7 @@ export default function Hero({ started, onOpenResume }: { started: boolean; onOp
               <button
                 type="button"
                 onClick={onOpenResume}
-                className="group flex items-center gap-2.5 rounded-full border border-ink/15 bg-white px-6 py-3.5 font-semibold text-ink shadow-sm transition-all duration-300 hover:border-royal/40 hover:text-royal cursor-pointer"
+                className="group flex items-center gap-2.5 rounded-full border border-ink/15 bg-surface px-6 py-3.5 font-semibold text-ink shadow-sm transition-all duration-300 hover:border-royal/40 hover:text-royal cursor-pointer"
               >
                 <FileText size={16} className="text-royal transition-transform duration-300 group-hover:scale-110" />
                 View résumé
@@ -93,7 +93,7 @@ export default function Hero({ started, onOpenResume }: { started: boolean; onOp
               <a
                 href={profile.resumeUrl}
                 download={profile.resumeFileName}
-                className="group flex items-center gap-2.5 rounded-full border border-line bg-white/80 px-6 py-3.5 font-semibold text-smoke shadow-sm transition-all duration-300 hover:border-ink/40 hover:text-ink"
+                className="group flex items-center gap-2.5 rounded-full border border-line bg-surface/80 px-6 py-3.5 font-semibold text-smoke shadow-sm transition-all duration-300 hover:border-ink/40 hover:text-ink"
               >
                 <Download size={16} className="text-smoke transition-transform duration-300 group-hover:translate-y-0.5 group-hover:text-ink" />
                 Download PDF
@@ -115,7 +115,7 @@ export default function Hero({ started, onOpenResume }: { started: boolean; onOp
           className="mt-20 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-4"
         >
           {about.stats.map((s) => (
-            <div key={s.label} className="bg-white/80 px-6 py-6 backdrop-blur transition-colors hover:bg-white">
+            <div key={s.label} className="bg-surface/85 px-6 py-6 backdrop-blur transition-colors hover:bg-surface">
               <p className="font-display text-3xl font-extrabold tracking-tight md:text-4xl">
                 <Counter value={s.value} suffix={s.suffix} />
               </p>
