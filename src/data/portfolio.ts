@@ -417,3 +417,55 @@ export const additionalStrengths = [
   "Hands-on interest in test automation, software quality, and applying AI/ML to software engineering problems.",
   "Experience documenting academic and personal software projects and coordinating university QA activities.",
 ];
+
+export interface GameItem {
+  id: string;
+  title: string;
+  genre: string;
+  tagline: string;
+  description: string;
+  tags: string[];
+  highlight: string;
+  image: string;
+  /** Add playable game URL here whenever ready */
+  gameUrl: string;
+}
+
+export const games: GameItem[] = [
+  {
+    id: "seadrift",
+    title: "SeaDrift",
+    genre: "3D Atmospheric Voyage",
+    tagline: "Sail the dusk sea, gather light before the lamp goes out.",
+    description:
+      "A quiet, atmospheric 3D voyage across twilight waters where you guide a lantern-lit vessel, collect luminous wisps, and outlast the endless dusk sea.",
+    tags: ["Three.js", "WebGL 2.0", "React 19", "TypeScript"],
+    highlight: "Built for fun · 3D Voyage",
+    image: "./images/project-seadrift.jpg",
+    gameUrl: "",
+  },
+  {
+    id: "wall-rush",
+    title: "Wall Rush",
+    genre: "Arcade Action Runner",
+    tagline: "Fast-paced wall-jumping & split-second reflex action.",
+    description:
+      "A kinetic arcade runner built around crisp wall-to-wall dashes, rhythmic obstacle dodging, and tight momentum-driven controls crafted purely for fun.",
+    tags: ["Arcade", "Reflex Runner", "Game Feel"],
+    highlight: "Built for fun · Arcade Reflex",
+    image: "./images/project-wall-rush.jpg",
+    gameUrl: "",
+  },
+  {
+    id: "mistwood",
+    title: "MistWood",
+    genre: "Endless Forest Runner",
+    tagline: "Outrun the encroaching mist and attune with forest spirits.",
+    description:
+      "A high-speed 2D endless woodland runner where wild spirits sprint through ancient paths, leap weathered boulders, slip under thorny canopies, and gather forest wisps.",
+    tags: ["React 19", "TypeScript", "Tailwind CSS", "2D Runner"],
+    highlight: "Built for fun · Endless Run",
+    image: "./images/project-mistwood.jpg",
+    gameUrl: "",
+  },
+];
