@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { initLenis, getLenis } from "./lib/lenis";
+import { initCardSpotlight } from "./lib/atmosphere";
 import { useTheme } from "./lib/theme";
 import Preloader from "./components/Preloader";
 import Navbar from "./components/Navbar";
@@ -23,6 +24,7 @@ export default function App() {
 
   useEffect(() => {
     initLenis();
+    return initCardSpotlight();
   }, []);
 
   useEffect(() => {
@@ -38,6 +40,9 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen bg-cloud font-body text-ink antialiased selection:bg-royal selection:text-white">
+      {/* subtle tactile grain overlay */}
+      <div aria-hidden className="film-grain pointer-events-none fixed inset-0 z-[90]" />
+
       <AnimatePresence>
         {loading && <Preloader key="preloader" onComplete={() => setLoading(false)} />}
       </AnimatePresence>

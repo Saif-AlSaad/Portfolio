@@ -16,9 +16,9 @@ export default function Hero({ started, onOpenResume }: { started: boolean; onOp
     <section ref={ref} className="relative overflow-hidden">
       {/* backdrop */}
       <div className="bg-grid-faint absolute inset-0" />
-      <div className="drift pointer-events-none absolute -top-24 left-[8%] h-[420px] w-[420px] rounded-full bg-royal/10 blur-[110px]" />
-      <div className="drift-2 pointer-events-none absolute right-[-6%] top-[22%] h-[380px] w-[380px] rounded-full bg-indigo-400/10 blur-[110px]" />
-      <div className="drift pointer-events-none absolute bottom-[10%] left-[38%] h-[300px] w-[300px] rounded-full bg-sky-300/15 blur-[100px]" />
+      <div className="drift pointer-events-none absolute -top-24 left-[8%] h-[420px] w-[420px] rounded-full bg-royal/10 dark:bg-royal/20 blur-[110px]" />
+      <div className="drift-2 pointer-events-none absolute right-[-6%] top-[22%] h-[380px] w-[380px] rounded-full bg-indigo-400/10 dark:bg-indigo-500/15 blur-[110px]" />
+      <div className="drift pointer-events-none absolute bottom-[10%] left-[38%] h-[300px] w-[300px] rounded-full bg-sky-300/15 dark:bg-cyan-400/10 blur-[100px]" />
 
       <div className="relative z-10 mx-auto max-w-[1200px] px-6 pt-36 md:px-10 md:pt-44">
         <div className="grid items-center gap-14 lg:grid-cols-12">

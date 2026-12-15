@@ -32,7 +32,7 @@ function playPullClick(isTurningDark: boolean) {
   }
 }
 
-const BASE_CORD_LENGTH = 62;
+const BASE_CORD_LENGTH = 64;
 const PULL_THRESHOLD = 28;
 
 export default function PullCord({ theme, started, onToggle }: PullCordProps) {
@@ -43,7 +43,10 @@ export default function PullCord({ theme, started, onToggle }: PullCordProps) {
   const [hovered, setHovered] = useState(false);
 
   const pullY = useMotionValue(0);
+  const sway = useMotionValue(0);
   const cordHeight = useTransform(pullY, (v) => Math.max(24, BASE_CORD_LENGTH + v));
+  const haloOpacity = useTransform(pullY, [0, 44], [0.7, 1]);
+  const haloScale = useTransform(pullY, [0, 44], [1, 1.18]);
 
   const getBeadOrigin = () => {
     const rect = beadRef.current?.getBoundingClientRect();
@@ -63,8 +66,12 @@ export default function PullCord({ theme, started, onToggle }: PullCordProps) {
     if (draggingRef.current) return;
     triggerToggle();
     animate(pullY, [0, 30, -5, 2, 0], {
-      duration: 0.48,
-      times: [0, 0.35, 0.68, 0.86, 1],
+      duration: 0.5,
+      times: [0, 0.34, 0.68, 0.86, 1],
+      ease: "easeOut",
+    });
+    animate(sway, [0, 3.2, -2.4, 1.1, 0], {
+      duration: 0.72,
       ease: "easeOut",
     });
   };
@@ -76,24 +83,55 @@ export default function PullCord({ theme, started, onToggle }: PullCordProps) {
       transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
       className="fixed top-0 right-4 sm:right-8 lg:right-12 z-[105] flex flex-col items-center select-none pointer-events-none"
     >
+      {/* Overhead lamp atmosphere cone (illuminated in dark mode, subtle glint in light mode) */}
+      <motion.div
+        aria-hidden
+        style={{ opacity: haloOpacity, scale: haloScale }}
+        className="pointer-events-none absolute -top-6 left-1/2 -translate-x-1/2 origin-top"
+      >
+        <div
+          className={`h-52 w-56 rounded-full blur-3xl transition-all duration-700 ${
+            isDark
+              ? "bg-[radial-gradient(circle_at_50%_18%,rgba(255,244,214,0.22),rgba(96,165,250,0.14)_45%,transparent_72%)]"
+              : "bg-[radial-gradient(circle_at_50%_18%,rgba(37,99,235,0.08),transparent_65%)]"
+          }`}
+        />
+        {isDark && (
+          <div
+            className="mx-auto -mt-44 h-44 w-36 opacity-55 transition-opacity duration-500"
+            style={{
+              background:
+                "conic-gradient(from 180deg at 50% 0%, transparent 150deg, rgba(255, 248, 225, 0.14) 172deg, rgba(147, 197, 253, 0.12) 188deg, transparent 210deg)",
+              filter: "blur(10px)",
+            }}
+          />
+        )}
+      </motion.div>
+
       {/* Ceiling grommet anchor */}
       <div
-        className={`h-1.5 w-4 rounded-b-full border-x border-b transition-colors duration-300 ${
+        className={`relative z-10 h-2 w-5 rounded-b-full border-x border-b transition-colors duration-300 ${
           isDark
-            ? "border-white/20 bg-slate-700 shadow-[0_2px_8px_rgba(255,255,255,0.15)]"
-            : "border-slate-300 bg-slate-800 shadow-xs"
+            ? "border-white/25 bg-gradient-to-b from-slate-600 to-slate-800 shadow-[0_2px_12px_rgba(255,248,225,0.25)]"
+            : "border-slate-300 bg-gradient-to-b from-slate-700 to-slate-900 shadow-xs"
         }`}
       />
 
-      {/* Cord + draggable bead wrapper */}
-      <div className="relative flex flex-col items-center pointer-events-auto">
-        {/* Dynamic stretching cord */}
+      {/* Cord + draggable bead wrapper with gentle pendulum sway */}
+      <motion.div
+        style={{ rotate: sway, transformOrigin: "top center" }}
+        className="relative z-10 flex flex-col items-center pointer-events-auto"
+      >
+        {/* Dynamic stretching beaded pull chain */}
         <motion.div
-          style={{ height: cordHeight }}
-          className={`w-[2px] rounded-full transition-colors duration-300 ${
-            isDark
-              ? "bg-gradient-to-b from-slate-500 via-slate-300 to-white/95 shadow-[0_0_8px_rgba(255,255,255,0.3)]"
-              : "bg-gradient-to-b from-slate-400 via-slate-600 to-slate-800"
+          style={{
+            height: cordHeight,
+            backgroundImage: isDark
+              ? "repeating-linear-gradient(to bottom, rgba(255,255,255,0.95) 0px, rgba(226,232,240,0.9) 3px, rgba(148,163,184,0.35) 3.5px, rgba(148,163,184,0.35) 5.5px)"
+              : "repeating-linear-gradient(to bottom, #334155 0px, #1e293b 3px, rgba(148,163,184,0.45) 3.5px, rgba(148,163,184,0.45) 5.5px)",
+          }}
+          className={`w-[2.5px] rounded-full transition-shadow duration-300 ${
+            isDark ? "shadow-[0_0_10px_rgba(255,248,225,0.38)]" : "shadow-[0_1px_2px_rgba(15,23,42,0.18)]"
           }`}
         />
 
@@ -125,6 +163,10 @@ export default function PullCord({ theme, started, onToggle }: PullCordProps) {
             if (!firedDuringDragRef.current && info.offset.y >= 20) {
               triggerToggle();
             }
+            animate(sway, [0, -2.5, 1.6, -0.7, 0], {
+              duration: 0.65,
+              ease: "easeOut",
+            });
             setTimeout(() => {
               draggingRef.current = false;
               firedDuringDragRef.current = false;
@@ -135,14 +177,14 @@ export default function PullCord({ theme, started, onToggle }: PullCordProps) {
           onMouseLeave={() => setHovered(false)}
           onFocus={() => setHovered(true)}
           onBlur={() => setHovered(false)}
-          whileHover={{ scale: 1.08 }}
-          whileTap={{ scale: 0.96 }}
+          whileHover={{ scale: 1.09 }}
+          whileTap={{ scale: 0.95 }}
           className="group relative -mt-0.5 flex flex-col items-center cursor-grab active:cursor-grabbing focus:outline-none focus-visible:ring-2 focus-visible:ring-royal focus-visible:ring-offset-2 rounded-full"
         >
           {/* Small cord ferrule */}
           <span
-            className={`h-1.5 w-2 rounded-t-sm transition-colors duration-300 ${
-              isDark ? "bg-slate-300" : "bg-slate-700"
+            className={`h-1.5 w-2.5 rounded-t-sm transition-colors duration-300 ${
+              isDark ? "bg-amber-100/90" : "bg-slate-700"
             }`}
           />
           {/* 3D Spherical Bead */}
@@ -152,9 +194,9 @@ export default function PullCord({ theme, started, onToggle }: PullCordProps) {
               isDark
                 ? {
                     background:
-                      "radial-gradient(circle at 34% 28%, #ffffff 0%, #e2e8f0 52%, #94a3b8 100%)",
+                      "radial-gradient(circle at 34% 28%, #ffffff 0%, #fef3c7 34%, #e2e8f0 68%, #94a3b8 100%)",
                     boxShadow:
-                      "0 6px 18px rgba(0, 0, 0, 0.55), 0 0 18px rgba(255, 255, 255, 0.45), inset 0 -2px 4px rgba(15, 23, 42, 0.25)",
+                      "0 6px 20px rgba(0, 0, 0, 0.6), 0 0 22px rgba(254, 243, 199, 0.55), 0 0 42px rgba(96, 165, 250, 0.28), inset 0 -2px 4px rgba(15, 23, 42, 0.25)",
                   }
                 : {
                     background:
@@ -171,14 +213,14 @@ export default function PullCord({ theme, started, onToggle }: PullCordProps) {
               hovered ? "opacity-100 translate-x-0" : "opacity-0 translate-x-1"
             } ${
               isDark
-                ? "border-white/15 bg-slate-900/90 text-slate-200"
+                ? "border-white/15 bg-slate-900/90 text-amber-100"
                 : "border-line bg-white/95 text-ink"
             }`}
           >
             {isDark ? "Lights on" : "Lights off"}
           </span>
         </motion.button>
-      </div>
+      </motion.div>
     </motion.div>
   );
 }
