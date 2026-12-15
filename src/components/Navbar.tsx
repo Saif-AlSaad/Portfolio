@@ -4,6 +4,7 @@ import { Menu, X, ArrowUpRight, Sparkles, FileText } from "lucide-react";
 import { navLinks, profile } from "../data/portfolio";
 import { scrollTo, getLenis } from "../lib/lenis";
 import { EASE } from "./typography";
+import Magnetic from "./Magnetic";
 
 export default function Navbar({ started, onOpenResume }: { started: boolean; onOpenResume: () => void }) {
   const [hidden, setHidden] = useState(false);
@@ -129,29 +130,31 @@ export default function Navbar({ started, onOpenResume }: { started: boolean; on
             })}
           </div>
 
-          {/* Desktop Résumé button */}
+          {/* Desktop Resume button */}
           <button
             type="button"
             onClick={onOpenResume}
             className="hidden items-center gap-1.5 rounded-full border border-line bg-white/80 dark:bg-white/[0.06] px-3.5 py-1.5 text-[12px] font-semibold text-ink transition-all duration-200 hover:border-royal/40 hover:text-royal dark:hover:bg-white/10 md:flex cursor-pointer"
           >
             <FileText size={13} className="text-royal" />
-            <span>Résumé</span>
+            <span>Resume</span>
           </button>
 
           {/* CTA: Let's talk */}
-          <a
-            href={`mailto:${profile.email}`}
-            className="group relative ml-1 hidden items-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-slate-900 via-slate-950 to-slate-900 dark:from-royal dark:via-indigo-600 dark:to-royal px-4 py-2 text-[13px] font-semibold text-white shadow-md shadow-ink/15 dark:shadow-royal/25 transition-all duration-300 hover:shadow-lg hover:shadow-royal/20 hover:scale-[1.02] active:scale-[0.98] md:flex"
-          >
-            {/* Shimmer sweep effect */}
-            <span className="pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent via-white/15 to-transparent -translate-x-full transition-transform duration-700 ease-in-out group-hover:translate-x-full" />
+          <Magnetic strength={0.18} className="hidden md:block">
+            <a
+              href={`mailto:${profile.email}`}
+              className="group relative ml-1 flex items-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-slate-900 via-slate-950 to-slate-900 dark:from-royal dark:via-indigo-600 dark:to-royal px-4 py-2 text-[13px] font-semibold text-white shadow-md shadow-ink/15 dark:shadow-royal/25 transition-all duration-300 hover:shadow-lg hover:shadow-royal/20 hover:scale-[1.02] active:scale-[0.98]"
+            >
+              {/* Shimmer sweep effect */}
+              <span className="pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent via-white/15 to-transparent -translate-x-full transition-transform duration-700 ease-in-out group-hover:translate-x-full" />
 
-            <span className="relative z-10">Let's talk</span>
-            <span className="relative z-10 flex h-4 w-4 items-center justify-center rounded-full bg-white/15 transition-transform duration-300 group-hover:bg-royal dark:group-hover:bg-white/25 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-              <ArrowUpRight size={11} strokeWidth={2.6} />
-            </span>
-          </a>
+              <span className="relative z-10">Let's talk</span>
+              <span className="relative z-10 flex h-4 w-4 items-center justify-center rounded-full bg-white/15 transition-transform duration-300 group-hover:bg-royal dark:group-hover:bg-white/25 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                <ArrowUpRight size={11} strokeWidth={2.6} />
+              </span>
+            </a>
+          </Magnetic>
 
           {/* Mobile Menu Toggle Button */}
           <button
@@ -219,7 +222,7 @@ export default function Navbar({ started, onOpenResume }: { started: boolean; on
                 className="flex w-full items-center justify-center gap-2 rounded-2xl border border-line bg-surface px-4 py-3.5 font-display text-sm font-bold text-ink shadow-xs transition-colors hover:border-royal/40 hover:text-royal cursor-pointer"
               >
                 <FileText size={15} className="text-royal" />
-                <span>Résumé</span>
+                <span>Resume</span>
               </button>
               <a
                 href={`mailto:${profile.email}`}

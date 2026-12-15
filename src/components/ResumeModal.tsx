@@ -108,7 +108,7 @@ export default function ResumeModal({ open, onClose }: ResumeModalProps) {
           transition={{ duration: 0.2 }}
           onClick={onClose}
           data-lenis-prevent
-          className="fixed inset-0 z-[200] flex items-center justify-center bg-ink/75 p-3 sm:p-6 backdrop-blur-md"
+          className="fixed inset-0 z-[200] flex items-center justify-center bg-slate-950/80 p-3 sm:p-6 backdrop-blur-md"
         >
           <motion.div
             initial={{ scale: 0.95, opacity: 0, y: 18 }}
@@ -127,7 +127,7 @@ export default function ResumeModal({ open, onClose }: ResumeModalProps) {
                 </span>
                 <div>
                   <p className="font-display text-sm font-bold text-ink leading-tight">
-                    {profile.name} — Résumé
+                    {profile.name} — Resume
                   </p>
                   <p className="font-mono text-[10px] uppercase tracking-wider text-smoke">
                     QA &amp; Test Automation · Full-Stack Development

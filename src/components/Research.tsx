@@ -190,7 +190,7 @@ export default function Research({ onOpenResume }: { onOpenResume: () => void })
                 className="group inline-flex items-center gap-2 rounded-full bg-royal px-5 py-2.5 text-xs font-semibold text-white shadow-sm shadow-royal/25 transition-colors hover:bg-royal-deep cursor-pointer"
               >
                 <FileText size={13} />
-                View in résumé
+                View in Resume
                 <ArrowRight size={13} className="transition-transform duration-300 group-hover:translate-x-0.5" />
               </button>
               <a

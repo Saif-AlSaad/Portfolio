@@ -4,6 +4,7 @@ import { profile } from "../data/portfolio";
 import { FadeUp, SplitWords } from "./typography";
 import { scrollTo } from "../lib/lenis";
 import { GithubIcon, LinkedinIcon, XIcon } from "./icons";
+import Magnetic from "./Magnetic";
 
 function LocalClock() {
   const [time, setTime] = useState("--:--:--");
@@ -67,21 +68,25 @@ export default function Contact({ onOpenResume }: { onOpenResume: () => void }) 
 
                 <FadeUp delay={0.35}>
                   <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
-                    <a
-                      href={`mailto:${profile.email}`}
-                      className="btn-sheen group flex items-center gap-2.5 rounded-full bg-royal px-8 py-4 font-semibold text-white shadow-lg shadow-royal/30 transition-all duration-300 hover:bg-royal-deep"
-                    >
-                      <Mail size={16} />
-                      {profile.email}
-                      <ArrowUpRight size={15} className="transition-transform duration-300 group-hover:rotate-45" />
-                    </a>
-                    <button
-                      onClick={copyEmail}
-                      className="flex items-center gap-2 rounded-full border border-line bg-surface px-6 py-4 text-sm font-semibold text-smoke shadow-sm transition-colors hover:text-ink"
-                    >
-                      {copied ? <Check size={15} className="text-mint" /> : <Copy size={15} />}
-                      {copied ? "Copied" : "Copy email"}
-                    </button>
+                    <Magnetic strength={0.18}>
+                      <a
+                        href={`mailto:${profile.email}`}
+                        className="btn-sheen group flex items-center gap-2.5 rounded-full bg-royal px-8 py-4 font-semibold text-white shadow-lg shadow-royal/30 transition-all duration-300 hover:bg-royal-deep"
+                      >
+                        <Mail size={16} />
+                        {profile.email}
+                        <ArrowUpRight size={15} className="transition-transform duration-300 group-hover:rotate-45" />
+                      </a>
+                    </Magnetic>
+                    <Magnetic strength={0.18}>
+                      <button
+                        onClick={copyEmail}
+                        className="flex items-center gap-2 rounded-full border border-line bg-surface px-6 py-4 text-sm font-semibold text-smoke shadow-sm transition-colors hover:text-ink cursor-pointer"
+                      >
+                        {copied ? <Check size={15} className="text-mint" /> : <Copy size={15} />}
+                        {copied ? "Copied" : "Copy email"}
+                      </button>
+                    </Magnetic>
                   </div>
                 </FadeUp>
 
@@ -128,7 +133,7 @@ export default function Contact({ onOpenResume }: { onOpenResume: () => void }) 
               className="group flex items-center gap-2.5 rounded-full border border-line bg-surface px-5 py-3 text-sm font-medium text-smoke shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-royal/40 hover:text-royal cursor-pointer"
             >
               <FileText size={15} />
-              View résumé
+              View Resume
               <ArrowUpRight size={13} className="opacity-0 transition-all duration-300 group-hover:rotate-45 group-hover:opacity-100" />
             </button>
           </div>

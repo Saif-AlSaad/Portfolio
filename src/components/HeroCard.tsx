@@ -1,12 +1,33 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, useMotionValue, useSpring, useTransform, AnimatePresence } from "framer-motion";
-import { BadgeCheck, ZoomIn, X } from "lucide-react";
+import { BadgeCheck, Play, RotateCw, ZoomIn, X } from "lucide-react";
 import { profile } from "../data/portfolio";
 import { EASE } from "./typography";
 
+const GATE_STEPS = [
+  "Running pytest...",
+  "Selenium POM ✓",
+  "Playwright E2E ✓",
+  "100% Quality Gates",
+];
+
 export default function HeroCard({ started }: { started: boolean }) {
   const [isPhotoOpen, setIsPhotoOpen] = useState(false);
+  const [gateIndex, setGateIndex] = useState(3);
+  const [runningGate, setRunningGate] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);
+
+  const runQualityGate = () => {
+    if (runningGate) return;
+    setRunningGate(true);
+    setGateIndex(0);
+    setTimeout(() => setGateIndex(1), 320);
+    setTimeout(() => setGateIndex(2), 680);
+    setTimeout(() => {
+      setGateIndex(3);
+      setRunningGate(false);
+    }, 1080);
+  };
 
   // Lock body scroll and listen for Escape key when lightbox is open
   useEffect(() => {
@@ -71,22 +92,31 @@ export default function HeroCard({ started }: { started: boolean }) {
           className="pointer-events-none absolute -right-3 sm:-right-3.5 top-3 bottom-3 w-full rounded-[2.3rem] bg-gradient-to-br from-[#4f46e5] to-[#4338ca] shadow-xl rotate-[3.2deg] -z-10"
         />
 
-        {/* Floating Badge: 100% Quality Gates (Bottom Right) */}
-        <motion.div
+        {/* Floating Interactive Badge: Quality Gates Runner (Bottom Right) */}
+        <motion.button
+          type="button"
+          onClick={runQualityGate}
           initial={{ opacity: 0, y: 15, scale: 0.85 }}
           animate={started ? { opacity: 1, y: 0, scale: 1 } : {}}
           transition={{ duration: 0.7, ease: EASE, delay: 0.9 }}
           whileHover={{ y: -3, scale: 1.03 }}
-          className="absolute right-3 -bottom-3 z-30 flex items-center gap-2 rounded-full border border-mint/25 bg-white/95 dark:bg-slate-900/95 px-4 py-2 shadow-[0_8px_24px_rgba(14,169,104,0.18)] backdrop-blur-md"
+          whileTap={{ scale: 0.97 }}
+          title="Click to run simulated quality gate check"
+          className="absolute right-3 -bottom-3 z-30 flex items-center gap-2 rounded-full border border-mint/30 bg-white/95 dark:bg-slate-900/95 px-4 py-2 shadow-[0_8px_24px_rgba(14,169,104,0.18)] backdrop-blur-md cursor-pointer"
         >
           <span className="relative flex h-2 w-2">
             <span className="absolute h-full w-full animate-ping rounded-full bg-mint opacity-75" />
             <span className="relative h-2 w-2 rounded-full bg-mint" />
           </span>
           <span className="font-mono text-[11px] font-bold text-mint">
-            100% Quality Gates
+            {GATE_STEPS[gateIndex]}
           </span>
-        </motion.div>
+          {runningGate ? (
+            <RotateCw size={11} className="animate-spin text-mint" />
+          ) : (
+            <Play size={10} className="text-mint/80" />
+          )}
+        </motion.button>
 
         {/* Main White ID Card */}
         <motion.div
@@ -133,8 +163,8 @@ export default function HeroCard({ started }: { started: boolean }) {
             />
 
             {/* Hover zoom overlay hint */}
-            <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-ink/30 opacity-0 backdrop-blur-[2px] transition-opacity duration-200 group-hover/photo:opacity-100">
-              <div className="flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1 font-mono text-[11px] font-medium text-ink shadow-lg">
+            <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-slate-950/35 opacity-0 backdrop-blur-[2px] transition-opacity duration-200 group-hover/photo:opacity-100">
+              <div className="flex items-center gap-1.5 rounded-full bg-white/95 dark:bg-slate-900/90 px-3 py-1 font-mono text-[11px] font-medium text-ink shadow-lg">
                 <ZoomIn size={14} className="text-royal" />
                 <span>View Full</span>
               </div>
@@ -174,7 +204,7 @@ export default function HeroCard({ started }: { started: boolean }) {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={() => setIsPhotoOpen(false)}
-            className="fixed inset-0 z-[200] flex items-center justify-center bg-ink/80 p-4 sm:p-6 backdrop-blur-md"
+            className="fixed inset-0 z-[200] flex items-center justify-center bg-slate-950/80 p-4 sm:p-6 backdrop-blur-md"
           >
             <motion.div
               initial={{ scale: 0.92, opacity: 0, y: 15 }}
