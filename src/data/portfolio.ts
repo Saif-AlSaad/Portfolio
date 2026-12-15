@@ -180,7 +180,7 @@ export const projects: Project[] = [
       "Built a personal finance application supporting income/expense tracking, category budgets, savings monitoring, and interactive spending reports. Added an AI layer for spending anomaly detection and natural-language queries powered by a local LLM via Ollama.",
     tags: ["JavaScript", "Ollama (Local LLM)", "HTML5", "CSS3", "Chart.js"],
     metrics: ["Anomaly Detection", "NL Finance Queries", "Local Ollama LLM"],
-    image: "./images/project-fintrack.jpg",
+    image: "./images/project-fintrack.png",
     link: "https://saif-alsaad.github.io/FinTrack/",
     repo: "https://github.com/Saif-AlSaad/FinTrack",
   },
