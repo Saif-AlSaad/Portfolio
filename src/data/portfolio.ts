@@ -350,67 +350,95 @@ export const education: EducationItem[] = [
   },
 ];
 
-export interface Publication {
-  id: string;
-  index: string;
-  title: string;
-  authors: string;
-  venue: string;
-  year: string;
-  status: "Published" | "Under Review" | "Preprint" | "Undergraduate Thesis";
-  award?: string;
-  abstract: string;
-  links: { label: string; href: string }[];
-}
-
-export const publications: Publication[] = [
-  {
-    id: "defect-prediction-thesis",
-    index: "01",
-    title: "An AI-Based Approach for Software Defect Prediction Using Ensemble Machine Learning Models",
-    authors: "Saif Al Saad",
-    venue: "Undergraduate Thesis · Daffodil International University",
-    year: "Thesis",
-    status: "Undergraduate Thesis",
-    award: "NASA PROMISE Dataset",
-    abstract:
-      "Trained and compared Random Forest, XGBoost, and Gradient Boosting classifiers on software metrics from the NASA PROMISE dataset to identify defect-prone modules early in the SDLC.",
-    links: [{ label: "GitHub Profile", href: "https://github.com/Saif-AlSaad" }],
+export const thesis = {
+  title: "An AI-Based Approach for Software Defect Prediction Using Ensemble Machine Learning Models",
+  problemStatement:
+    "Software defects discovered late in the development lifecycle are significantly more expensive to fix than those caught early. Traditional testing approaches often rely on uniform test coverage across all modules, which is inefficient when testing resources are limited — testers can't manually inspect every module with equal depth. Existing defect prediction models often rely on single classifiers (e.g., a single Naive Bayes or Decision Tree), which can suffer from high variance, overfitting, or poor generalization across different software metrics. There is a need for a more robust, accurate, and interpretable defect prediction model that helps testers prioritize testing effort toward defect-prone modules before testing begins, thereby improving efficiency and reducing cost.",
+  objectives: [
+    "To build an AI-based defect prediction model using ensemble machine learning techniques (Random Forest, XGBoost, Gradient Boosting)",
+    "Comparing ensemble model performance against traditional single classifiers (Naive Bayes, SVM, Logistic Regression)",
+    "To identify which software metrics (e.g., cyclomatic complexity, lines of code, coupling) are most predictive of defects using explainability techniques (SHAP)",
+    "To evaluate model performance using standard metrics (Accuracy, Precision, Recall, F1-score, AUC-ROC)",
+  ],
+  researchQuestions: [
+    {
+      id: "RQ1",
+      question: "Do ensemble learning models outperform single classifiers in software defect prediction?",
+    },
+    {
+      id: "RQ2",
+      question: "Which code/software metrics contribute most significantly to defect prediction accuracy?",
+    },
+    {
+      id: "RQ3",
+      question: "How well does the model generalize across different NASA PROMISE project datasets (cross-project prediction)?",
+    },
+  ],
+  scope: {
+    inScope: [
+      "Static code metrics-based defect prediction using the NASA PROMISE datasets (CM1, KC1, PC1, JM1)",
+      "Binary classification (defective vs. non-defective)",
+      "Ensemble vs. single classifier comparison",
+      "Explainability analysis",
+    ],
+    outOfScope: [
+      "Real-time defect prediction in live CI/CD pipelines",
+      "Deep learning / LLM-based source code analysis",
+      "Dynamic / runtime testing data",
+      "Proprietary / private codebases",
+    ],
   },
-  {
-    id: "ensemble-benchmarking",
-    index: "02",
-    title: "Model Benchmarking & Multi-Metric Evaluation",
-    authors: "Random Forest · XGBoost · Gradient Boosting",
-    venue: "Accuracy · F1-Score · AUC-ROC",
-    year: "Metrics",
-    status: "Undergraduate Thesis",
-    abstract:
-      "Evaluated ensemble classifiers across Accuracy, F1-score, and AUC-ROC to balance defect recall and false-positive overhead on imbalanced software defect datasets.",
-    links: [{ label: "View Resume", href: "#resume" }],
-  },
-  {
-    id: "shap-interpretability",
-    index: "03",
-    title: "SHAP-Based Feature Importance for Actionable QA",
-    authors: "Explainable Machine Learning for Software Quality",
-    venue: "SHAP Interpretability · Risk-Based Testing",
-    year: "XAI",
-    status: "Undergraduate Thesis",
-    abstract:
-      "Applied SHAP-based feature importance to interpret model predictions, helping QA teams understand which code complexity and metric signals drive software defect risk.",
-    links: [{ label: "Contact", href: "#contact" }],
-  },
-];
-
-export const researchInterests = [
-  "Software Defect Prediction",
-  "Ensemble Machine Learning",
-  "SHAP Explainability",
-  "Automated Software Testing",
-  "Software Quality Assurance",
-  "Local LLMs (Ollama)",
-];
+  methodology: [
+    {
+      step: "01",
+      title: "Data Collection",
+      detail: "Obtain CM1, KC1, PC1, JM1 datasets from the NASA PROMISE repository.",
+    },
+    {
+      step: "02",
+      title: "Data Preprocessing",
+      detail: "Handle missing values, class imbalance (SMOTE if needed), normalization/standardization.",
+    },
+    {
+      step: "03",
+      title: "Feature Selection",
+      detail: "Correlation analysis and/or PCA to reduce redundant metrics.",
+    },
+    {
+      step: "04",
+      title: "Model Training",
+      detail:
+        "Train ensemble models (Random Forest, XGBoost, Gradient Boosting) and baseline single classifiers, using Weka/Orange (GUI-based) or Google Colab.",
+    },
+    {
+      step: "05",
+      title: "Hyperparameter Tuning",
+      detail: "Grid search / cross-validation to optimize each model.",
+    },
+    {
+      step: "06",
+      title: "Evaluation",
+      detail:
+        "Compare models using Accuracy, Precision, Recall, F1-score, AUC-ROC; statistical significance testing (e.g., Wilcoxon test) between models.",
+    },
+    {
+      step: "07",
+      title: "Explainability Analysis",
+      detail: "Apply SHAP to identify top predictive features and interpret model decisions.",
+    },
+    {
+      step: "08",
+      title: "Cross-Project Validation",
+      detail: "Test whether a model trained on one project (e.g., KC1) generalizes to another (e.g., PC1).",
+    },
+  ],
+  expectedOutcome:
+    "A validated ensemble-based defect prediction model that outperforms traditional single classifiers, along with insights into which software metrics most strongly indicate defect-proneness — giving testers a practical, data-driven tool for prioritizing test effort.",
+  datasets: ["CM1", "KC1", "PC1", "JM1"],
+  ensembleModels: ["Random Forest", "XGBoost", "Gradient Boosting"],
+  singleClassifiers: ["Naive Bayes", "SVM", "Logistic Regression"],
+  metrics: ["Accuracy", "Precision", "Recall", "F1-score", "AUC-ROC", "Wilcoxon Test"],
+};
 
 export const additionalStrengths = [
   "Combines software development knowledge with a QA/testing specialization, providing both developer and tester perspectives.",

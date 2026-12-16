@@ -62,7 +62,7 @@ export default function App() {
         <Skills />
         <Projects />
         <Journey />
-        <Research onOpenResume={() => setResumeOpen(true)} />
+        <Research />
         <Contact onOpenResume={() => setResumeOpen(true)} />
       </main>
 
