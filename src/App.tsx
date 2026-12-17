@@ -15,8 +15,20 @@ import Research from "./components/Research";
 import Contact from "./components/Contact";
 import ResumeModal from "./components/ResumeModal";
 
+const PRELOADER_SESSION_KEY = "portfolio_preloader_seen";
+
+function shouldShowPreloader(): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
+    return sessionStorage.getItem(PRELOADER_SESSION_KEY) !== "1";
+  } catch {
+    return true;
+  }
+}
+
 export default function App() {
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(shouldShowPreloader);
   const [resumeOpen, setResumeOpen] = useState(false);
   const { theme, toggleTheme } = useTheme();
   const { scrollYProgress } = useScroll();
@@ -44,7 +56,19 @@ export default function App() {
       <div aria-hidden className="film-grain pointer-events-none fixed inset-0 z-[90]" />
 
       <AnimatePresence>
-        {loading && <Preloader key="preloader" onComplete={() => setLoading(false)} />}
+        {loading && (
+          <Preloader
+            key="preloader"
+            onComplete={() => {
+              try {
+                sessionStorage.setItem(PRELOADER_SESSION_KEY, "1");
+              } catch {
+                /* ignore storage errors */
+              }
+              setLoading(false);
+            }}
+          />
+        )}
       </AnimatePresence>
 
       {/* scroll progress */}

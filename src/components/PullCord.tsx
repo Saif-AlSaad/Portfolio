@@ -1,5 +1,5 @@
-import { useRef, useState } from "react";
-import { animate, motion, useMotionValue, useTransform } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { animate, motion, useMotionValue, useMotionValueEvent, useScroll, useTransform } from "framer-motion";
 import type { Theme } from "../lib/theme";
 
 interface PullCordProps {
@@ -32,8 +32,9 @@ function playPullClick(isTurningDark: boolean) {
   }
 }
 
-const BASE_CORD_LENGTH = 64;
-const PULL_THRESHOLD = 28;
+const DESKTOP_CORD_LENGTH = 64;
+const MOBILE_CORD_LENGTH = 42;
+const PULL_THRESHOLD = 26;
 
 export default function PullCord({ theme, started, onToggle }: PullCordProps) {
   const isDark = theme === "dark";
@@ -41,10 +42,28 @@ export default function PullCord({ theme, started, onToggle }: PullCordProps) {
   const draggingRef = useRef(false);
   const firedDuringDragRef = useRef(false);
   const [hovered, setHovered] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const [baseLength, setBaseLength] = useState(() =>
+    typeof window !== "undefined" && window.innerWidth < 640 ? MOBILE_CORD_LENGTH : DESKTOP_CORD_LENGTH
+  );
+
+  const { scrollY } = useScroll();
+  useMotionValueEvent(scrollY, "change", (y) => {
+    const prev = scrollY.getPrevious() ?? 0;
+    setHidden(y > prev && y > 240);
+  });
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 640px)");
+    const update = () => setBaseLength(mq.matches ? DESKTOP_CORD_LENGTH : MOBILE_CORD_LENGTH);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   const pullY = useMotionValue(0);
   const sway = useMotionValue(0);
-  const cordHeight = useTransform(pullY, (v) => Math.max(24, BASE_CORD_LENGTH + v));
+  const cordHeight = useTransform(pullY, (v) => Math.max(20, baseLength + v));
   const haloOpacity = useTransform(pullY, [0, 44], [0.7, 1]);
   const haloScale = useTransform(pullY, [0, 44], [1, 1.18]);
 
@@ -79,9 +98,9 @@ export default function PullCord({ theme, started, onToggle }: PullCordProps) {
   return (
     <motion.div
       initial={{ y: -90, opacity: 0 }}
-      animate={{ y: started ? 0 : -90, opacity: started ? 1 : 0 }}
-      transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
-      className="fixed top-0 right-4 sm:right-8 lg:right-12 z-[105] flex flex-col items-center select-none pointer-events-none"
+      animate={{ y: started ? (hidden ? -105 : 0) : -90, opacity: started ? (hidden ? 0 : 1) : 0 }}
+      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1], delay: started && !hidden ? 0.1 : 0 }}
+      className="fixed top-0 right-3.5 sm:right-8 lg:right-12 z-[105] flex flex-col items-center select-none pointer-events-none"
     >
       {/* Overhead lamp atmosphere cone (illuminated in dark mode, subtle glint in light mode) */}
       <motion.div
@@ -179,7 +198,7 @@ export default function PullCord({ theme, started, onToggle }: PullCordProps) {
           onBlur={() => setHovered(false)}
           whileHover={{ scale: 1.09 }}
           whileTap={{ scale: 0.95 }}
-          className="group relative -mt-0.5 flex flex-col items-center cursor-grab active:cursor-grabbing focus:outline-none focus-visible:ring-2 focus-visible:ring-royal focus-visible:ring-offset-2 rounded-full"
+          className="group relative -mt-0.5 flex flex-col items-center touch-none cursor-grab active:cursor-grabbing focus:outline-none focus-visible:ring-2 focus-visible:ring-royal focus-visible:ring-offset-2 rounded-full"
         >
           {/* Small cord ferrule */}
           <span
