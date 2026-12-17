@@ -105,7 +105,7 @@ export function SectionHeading({ index, eyebrow, title, accentWord, className, r
         </div>
       </FadeUp>
       <div className="mt-6 flex flex-wrap items-end justify-between gap-6">
-        <h2 className="font-display text-[clamp(2.2rem,5vw,3.75rem)] font-bold leading-[1.05] tracking-tight">
+        <h2 className="font-display text-[clamp(2.2rem,5vw,3.75rem)] font-normal leading-[1.06] tracking-normal">
           <SplitWords text={title} accentWord={accentWord} />
         </h2>
         {right && <FadeUp delay={0.15}>{right}</FadeUp>}

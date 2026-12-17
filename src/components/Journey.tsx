@@ -1,9 +1,15 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { GraduationCap, MapPin, ArrowRight } from "lucide-react";
 import { education, experience } from "../data/portfolio";
 import { EASE, FadeUp, SectionHeading } from "./typography";
 
 export default function Journey() {
+  const [expandedEdu, setExpandedEdu] = useState<Record<string, boolean>>({});
+
+  const toggleCoursework = (index: string) => {
+    setExpandedEdu((prev) => ({ ...prev, [index]: !prev[index] }));
+  };
   return (
     <section id="journey" className="relative border-t border-line bg-white dark:bg-[#0b1120] px-6 py-24 md:px-10 md:py-36">
       <div className="mx-auto max-w-[1200px]">
@@ -102,15 +108,20 @@ export default function Journey() {
                   </ul>
 
                   <div className="mt-5 flex flex-wrap gap-1.5 border-t border-line pt-4">
-                    {item.coursework.slice(0, 5).map((c) => (
+                    {(expandedEdu[item.index] ? item.coursework : item.coursework.slice(0, 5)).map((c) => (
                       <span key={c} className="rounded-full bg-cloud px-2.5 py-1 font-mono text-[10px] text-smoke">
                         {c}
                       </span>
                     ))}
                     {item.coursework.length > 5 && (
-                      <span className="rounded-full bg-royal/[0.08] px-2.5 py-1 font-mono text-[10px] font-medium text-royal">
-                        +{item.coursework.length - 5} more
-                      </span>
+                      <button
+                        type="button"
+                        onClick={() => toggleCoursework(item.index)}
+                        aria-expanded={Boolean(expandedEdu[item.index])}
+                        className="rounded-full bg-royal/[0.08] px-2.5 py-1 font-mono text-[10px] font-medium text-royal transition-colors hover:bg-royal hover:text-white cursor-pointer"
+                      >
+                        {expandedEdu[item.index] ? "Show less" : `+${item.coursework.length - 5} more`}
+                      </button>
                     )}
                   </div>
                 </motion.article>

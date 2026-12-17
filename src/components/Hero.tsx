@@ -58,7 +58,7 @@ export default function Hero({ started, onOpenResume }: { started: boolean; onOp
               </span>
             </motion.div>
 
-            <h1 className="mt-7 font-display text-[clamp(2.75rem,6vw,4.9rem)] font-extrabold leading-[1.05] tracking-[-0.03em]">
+            <h1 className="mt-7 font-display text-[clamp(2.75rem,6vw,4.9rem)] font-normal leading-[1.06] tracking-normal">
               <span className="block overflow-hidden pb-[0.1em] -mb-[0.1em]">
                 <motion.span
                   className="block"

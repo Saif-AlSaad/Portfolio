@@ -53,7 +53,7 @@ export default function Contact({ onOpenResume }: { onOpenResume: () => void }) 
                 <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 font-mono text-[10px] uppercase tracking-[0.25em] text-smoke shadow-sm">
                   <span className="text-royal">06</span> Get in touch
                 </p>
-                <h2 className="mx-auto mt-7 max-w-3xl font-display text-[clamp(2.4rem,5.5vw,4.2rem)] font-extrabold leading-[1.06] tracking-tight">
+                <h2 className="mx-auto mt-7 max-w-3xl font-display text-[clamp(2.4rem,5.5vw,4.2rem)] font-normal leading-[1.08] tracking-normal">
                   <SplitWords text="Let's build something" accentWord="something" />{" "}
                   <span className="text-gradient">
                     <SplitWords text="dependable." delay={0.12} />
