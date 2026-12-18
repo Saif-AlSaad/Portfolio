@@ -29,33 +29,35 @@ interface SkillEvidence {
   context: string;
   stack: string;
   target: string;
+  href?: string;
 }
 
 const skillProofMap: Record<string, SkillEvidence[]> = {
   qa: [
     {
       title: "Daraz E-Commerce Test Suite",
-      context: "Automated login, search, price & cart flows with Page Object Model",
-      stack: "Selenium · Pytest · POM",
+      context: "Automated login, search, price & cart workflows using Selenium WebDriver and POM",
+      stack: "Selenium · Python · POM",
       target: "#work",
     },
     {
-      title: "Bug Hunter QA Simulator",
-      context: "100-level bug identification, severity triage & reproduction game",
-      stack: "Test Design · Bug Triage",
+      title: "MoveOn Automation",
+      context: "End-to-end browser test automation across auth, catalog, cost calculator & navigation",
+      stack: "Playwright · Java · POM",
       target: "#work",
+      href: "https://github.com/Saif-AlSaad/MoveOn_Automation",
     },
     {
-      title: "VirtualRoom (RoomCraft)",
-      context: "Verified spatial geometry & placement rules with 126 unit tests",
-      stack: "126 Unit Tests",
-      target: "#work",
-    },
-    {
-      title: "Software Quality Assurance Club (DIU)",
-      context: "Organizing Secretary driving QA workshops, seminars & student initiatives",
-      stack: "QA Community",
+      title: "Manual Testing & QA Execution",
+      context: "Structured test case design, boundary/negative testing, defect logging & Agile QA",
+      stack: "Manual Testing · Test Cases · Bug Reports",
       target: "#journey",
+    },
+    {
+      title: "Bug Hunter (QA Simulation Game)",
+      context: "100-level gamified QA simulator for bug discovery, severity assessment & reproduction",
+      stack: "QA Game · Severity Triage · Reproduction",
+      target: "#work",
     },
   ],
   languages: [
@@ -146,10 +148,11 @@ const skillProofMap: Record<string, SkillEvidence[]> = {
       target: "#work",
     },
     {
-      title: "Cross-Browser E2E Automation",
-      context: "Modern web testing workflows and automated verification suites",
-      stack: "Playwright · Selenium",
+      title: "MoveOn Automation (Playwright)",
+      context: "Cross-browser E2E automation framework in Java using Page Object Model",
+      stack: "Playwright · Java · GitHub",
       target: "#work",
+      href: "https://github.com/Saif-AlSaad/MoveOn_Automation",
     },
   ],
 };
@@ -232,31 +235,55 @@ export default function Skills() {
                       transition={{ duration: 0.22 }}
                       className="space-y-2.5"
                     >
-                      {activeProof.map((ev) => (
-                        <button
-                          key={ev.title}
-                          type="button"
-                          onClick={() => scrollTo(ev.target)}
-                          className="group flex w-full items-start justify-between gap-3 rounded-xl border border-line bg-cloud/65 p-3.5 text-left transition-all hover:border-royal/40 hover:bg-cloud cursor-pointer"
-                        >
-                          <div className="min-w-0">
-                            <div className="flex items-center gap-1.5">
-                              <CheckCircle2 size={13} className="shrink-0 text-mint" />
-                              <p className="truncate text-sm font-semibold text-ink group-hover:text-royal">
-                                {ev.title}
-                              </p>
+                      {activeProof.map((ev) => {
+                        const itemBody = (
+                          <>
+                            <div className="min-w-0">
+                              <div className="flex items-center gap-1.5">
+                                <CheckCircle2 size={13} className="shrink-0 text-mint" />
+                                <p className="truncate text-sm font-semibold text-ink group-hover:text-royal">
+                                  {ev.title}
+                                </p>
+                              </div>
+                              <p className="mt-1 text-xs leading-relaxed text-smoke">{ev.context}</p>
+                              <span className="mt-2 inline-block rounded-full bg-surface px-2.5 py-0.5 font-mono text-[10px] text-royal border border-line">
+                                {ev.stack}
+                              </span>
                             </div>
-                            <p className="mt-1 text-xs leading-relaxed text-smoke">{ev.context}</p>
-                            <span className="mt-2 inline-block rounded-full bg-surface px-2.5 py-0.5 font-mono text-[10px] text-royal border border-line">
-                              {ev.stack}
-                            </span>
-                          </div>
-                          <ArrowUpRight
-                            size={14}
-                            className="mt-0.5 shrink-0 text-smoke transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-royal"
-                          />
-                        </button>
-                      ))}
+                            <ArrowUpRight
+                              size={14}
+                              className="mt-0.5 shrink-0 text-smoke transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-royal"
+                            />
+                          </>
+                        );
+                        const cardClasses =
+                          "group flex w-full items-start justify-between gap-3 rounded-xl border border-line bg-cloud/65 p-3.5 text-left transition-all hover:border-royal/40 hover:bg-cloud cursor-pointer";
+
+                        if (ev.href) {
+                          return (
+                            <a
+                              key={ev.title}
+                              href={ev.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className={cardClasses}
+                            >
+                              {itemBody}
+                            </a>
+                          );
+                        }
+
+                        return (
+                          <button
+                            key={ev.title}
+                            type="button"
+                            onClick={() => scrollTo(ev.target)}
+                            className={cardClasses}
+                          >
+                            {itemBody}
+                          </button>
+                        );
+                      })}
                     </motion.div>
                   </AnimatePresence>
                 </div>
